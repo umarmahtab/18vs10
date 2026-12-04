@@ -1,0 +1,17 @@
+begin;
+create schema if not exists cricket;
+revoke all on schema cricket from public;
+create table cricket.players(id text primary key, full_name text not null, birth_date date not null);
+insert into cricket.players values ('Sachin','Sachin Tendulkar','1973-04-24'),('Virat','Virat Kohli','1988-11-05');
+create table cricket.matches(id text primary key,format text not null check(format in ('Test','ODI','T20I','IPL')),start_date date not null,revision int not null,source_hash text not null);
+create table cricket.appearances(match_id text references cricket.matches,player text references cricket.players,primary key(match_id,player));
+create table cricket.innings(id text primary key,match_id text not null, player text not null,number smallint not null check(number between 1 and 4),runs int not null check(runs>=0),balls int check(balls>=0),dismissed boolean not null,source_record jsonb not null,unique(match_id,player,number),foreign key(match_id,player) references cricket.appearances);
+create table cricket.ingestion_runs(updated timestamptz primary key, record_count int not null check(record_count>=0));
+create index on cricket.matches(format,start_date);
+create index on cricket.innings(player, runs);
+alter table cricket.innings enable row level security;
+alter table cricket.players enable row level security;
+alter table cricket.matches enable row level security;
+alter table cricket.appearances enable row level security;
+alter table cricket.ingestion_runs enable row level security;
+commit;

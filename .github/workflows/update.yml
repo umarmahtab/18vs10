@@ -1,0 +1,60 @@
+name: Refresh cricket archive
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: Recheck all available India and IPL records
+        type: boolean
+        default: false
+      redeploy:
+        description: Retry deploying the validated export with the configured Vercel hook
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: archive-update
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - run: pip install -r ingestion/requirements.txt && npm install
+      - run: python -m unittest discover -s tests -p 'test_*.py'
+      - name: Update validated local export
+        env:
+          BACKFILL: ${{ inputs.backfill }}
+        run: |
+          if [ "$BACKFILL" = true ]; then python -m ingestion.update --backfill; else python -m ingestion.update; fi
+      - run: node scripts/validate.mjs && npm test && npm run build
+      - name: Mirror approved export to PostgreSQL
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ -n "$DATABASE_URL" ]; then python -c "import json; from ingestion.database import publish; s=json.load(open('data/archive.json')); publish(s) if s['updated'] else None"; fi
+      - name: Publish changed export
+        run: |
+          git add data/archive.json
+          if ! git diff --cached --quiet; then
+            echo "ARCHIVE_CHANGED=true" >> "$GITHUB_ENV"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Refresh verified cricket innings"
+            git push
+          fi
+      - name: Refresh Vercel deployment when configured
+        env:
+          DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+          REDEPLOY: ${{ inputs.redeploy }}
+        run: |
+          if [ -n "$DEPLOY_HOOK" ] && { [ "$ARCHIVE_CHANGED" = true ] || [ "$REDEPLOY" = true ]; }; then
+            curl -fsS -X POST "$DEPLOY_HOOK" >/dev/null
+          fi
+
