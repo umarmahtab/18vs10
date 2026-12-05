@@ -35,6 +35,12 @@ try {
     await page.getByRole("button", {name:"Apply filters"}).click();
     await page.waitForURL("**/venues?format=ODI&minimum=3");
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.getByRole("radio", { name: "Test", exact: true }).check();
+    await page.getByRole("link", { name: "Reset", exact: true }).click();
+    await page.waitForURL("**/venues");
+    await page.getByRole("radio", { name: "ODI", exact: true }).waitFor();
+    assert(await page.getByRole("radio", { name: "ODI", exact: true }).isChecked());
+    assert.equal(await page.getByLabel("Minimum innings").inputValue(), "1");
     await page.goto(origin);
     const rightInset = await page.getByRole("button", {name:"Browse all sections"}).evaluate(
       el => document.documentElement.clientWidth - el.getBoundingClientRect().right,
@@ -62,6 +68,10 @@ try {
     assert.equal(await page.getByRole("navigation", {name:"Developer profiles"}).getByRole("link").count(), 3);
     await consolePanel.getByRole("button", { name: "Runs", exact: true }).click();
     await consolePanel.getByText("Sachin leads by 3,231", { exact: false }).waitFor();
+    await consolePanel.getByRole("button", { name: "International", exact: true }).click();
+    assert.equal(await consolePanel.getByRole("button", { name: "Runs", exact: true }).getAttribute("aria-pressed"), "true");
+    await consolePanel.getByText("International runs", { exact: true }).waitFor();
+    await consolePanel.getByRole("button", { name: "ODI", exact: true }).click();
     await consolePanel.getByRole("button", { name: "Hundreds", exact: true }).click();
     const impact = page.getByRole("region", { name: "Who leads where?" });
     await impact.getByRole("radio", { name: "Sachin leads" }).check();

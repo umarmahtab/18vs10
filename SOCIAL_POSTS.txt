@@ -1,0 +1,83 @@
+SOCIAL MEDIA POSTS - SACHIN VS KOHLI (https://sachinvskohli.vercel.app)
+
+========================================================================
+1. TWITTER / X
+========================================================================
+I'm a huge cricket fan and always wanted a clean Sachin vs Kohli site like messivsronaldo.app, so I vibe-coded one myself.
+
+It's v1 and uses real Cricsheet + historical ODI data (452 Sachin / 309 Kohli innings) — every stat links back to its source.
+
+Still working on Sachin's older Test innings. Repo is private for now, so if you spot a mistake or want to help build it, DM me!
+
+https://sachinvskohli.vercel.app
+
+#cricket #SachinTendulkar #ViratKohli #vibecoding #buildinpublic
+
+========================================================================
+2. LINKEDIN
+========================================================================
+I've always wanted a clean, honest Sachin vs Kohli stats site without clickbait or made-up numbers — so I spent some time vibe-coding v1 of my own: https://sachinvskohli.vercel.app
+
+What's live right now:
+- Head-to-head across Tests, ODIs, T20Is & IPL
+- Full ODI records (452 Sachin / 309 Kohli innings) + run chases & win-rate impact
+- All 186 international centuries & progression charts
+- Built with Next.js, TypeScript, ECharts, TanStack Table & a Python data pipeline
+
+This is just my starting point. Next I'm working on filling in Sachin's missing early Test scorecards and adding more filters.
+
+Keeping the repo private while I finish v1 (planning to open-source it later). If you spot a wrong stat, have UI ideas, or want contributor access to build with me, drop a comment or DM me!
+
+#cricket #vibecoding #nextjs #typescript #buildinpublic
+
+========================================================================
+3. REDDIT
+========================================================================
+
+--- A. r/Cricket ---
+
+Title:
+I made a clean Sachin vs Kohli stats site (v1 — Tests, ODIs, T20Is, IPL & chases)
+
+Body:
+Hey everyone, I've always wanted something like messivsronaldo.app for Sachin Tendulkar and Virat Kohli, so I finally built it: https://sachinvskohli.vercel.app
+
+Didn't want any fake or unverified numbers, so every stat links back to Cricsheet or historical ODI datasets (all 452 of Sachin's and 309 of Virat's ODI innings are in there, plus chases, win rates after 50s/100s, World Cups, and 186 international hundreds).
+
+It's still just v1 — next I'm trying to track down Sachin's remaining early Test innings and add more splits. If you notice any wrong numbers or bugs, please let me know in the comments or DM me!
+
+--- B. r/reactjs or r/nextjs ---
+
+Title:
+Vibe-coded v1 of a Sachin vs Kohli cricket stats site (Next.js 16 + ECharts + TanStack Table)
+
+Body:
+Hey folks, sharing a personal project I've been building: https://sachinvskohli.vercel.app
+
+I wanted a fast, source-backed Sachin vs Kohli comparison site, so I put this together with Next.js 16, React 19, TypeScript, ECharts, TanStack Table, Zod, and a Python pipeline for Cricsheet/historical ODI data.
+
+It's still v1 and the repo is private while I clean a few things up (will open-source it once done). Would love any honest feedback on the UI or speed — and if you spot a bug or want contributor access to help out, feel free to DM me.
+
+--- C. r/SideProject ---
+
+Title:
+Built v1 of a Sachin vs Kohli stats site because I wanted a cricket version of messivsronaldo.app
+
+Body:
+Hey everyone, I built https://sachinvskohli.vercel.app as a personal vibe-coding project.
+
+It compares Sachin Tendulkar and Virat Kohli across Tests, ODIs, T20Is, and IPL using real open cricket datasets so nothing is fabricated.
+
+Still very much v1 — I'm working on adding Sachin's older Test scorecards and polishing the mobile UI next. Keeping the repo private until it's finished, then I'll open-source it. If you spot a bug, have ideas, or want contributor access, just DM me!
+
+--- D. r/vibecoding or r/ChatGPTCoding ---
+
+Title:
+Vibe-coded v1 of a Sachin vs Kohli cricket stats site with real match data (Next.js + Python)
+
+Body:
+Sharing something I built with AI assistance: https://sachinvskohli.vercel.app
+
+I'm a cricket fan and wanted to see if I could vibe-code a proper stats site without fake placeholder numbers. It runs a Python + Zod pipeline over real Cricsheet and historical ODI datasets, then renders everything in Next.js 16, ECharts, and TanStack Table.
+
+Just v1 for now — still adding Sachin's early Test innings and tweaking the UI. The repo is private while I wrap things up (open-sourcing later). Let me know what you'd change, or DM me if you spot a bug or want contributor access!

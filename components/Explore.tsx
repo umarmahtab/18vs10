@@ -44,7 +44,7 @@ export function Explore({
   const parsed = query.safeParse(
     Object.fromEntries(
       Object.entries(params).filter(
-        ([, v]) => typeof v === "string" && v !== "",
+        ([, v]) => v !== undefined && v !== "",
       ),
     ),
   );
@@ -133,7 +133,7 @@ export function Explore({
             : "Computed from imported and manually reviewed scorecards."}
         {!centuryOnly && <> <Link href="/coverage">See sample coverage.</Link></>}
       </p>
-      <form className="filters">
+      <form className="filters" key={JSON.stringify(params)}>
         {select("player", "Player", players)}
         {select(
           "format",
@@ -187,7 +187,7 @@ export function Explore({
         </Link>
       </form>
       {invalidFilters ? (
-        <p role="alert">Check the selected dates and numeric filters.</p>
+        <p className="empty-state" role="alert">Check the selected filters and try again.</p>
       ) : ledger ? (
         <>
           {["builder", "chases"].includes(section) && (

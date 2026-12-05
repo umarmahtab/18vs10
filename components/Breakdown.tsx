@@ -12,7 +12,8 @@ export function Breakdown({
   params: Record<string, string | string[] | undefined>;
 }) {
   const format = formats.find((f) => params.format === f) ?? "ODI";
-  const threshold = Math.max(1, Math.min(1000, Number(params.minimum) || 1));
+  const minimum = typeof params.minimum === "string" ? Number(params.minimum) : 1;
+  const threshold = Math.max(1, Math.min(1000, Math.ceil(minimum) || 1));
   const rows = recordedRows.filter((r) => r.format === format);
   const groups = group(rows, (r) =>
     section === "age"
@@ -38,7 +39,7 @@ export function Breakdown({
         The threshold applies to each player independently.{" "}
         <Link href="/coverage">Source coverage ↗</Link>
       </p>
-      <form className="filters breakdown-filters">
+      <form className="filters breakdown-filters" key={JSON.stringify(params)}>
         <fieldset className="format-field">
           <legend>Format</legend>
           <div>{formats.map((f) => <label key={f}>
