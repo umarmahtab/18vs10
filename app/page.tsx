@@ -1,6 +1,8 @@
 import { MetricDuel } from "@/components/MetricDuel";
+import Image from "next/image";
+import { CareerRadar } from "@/components/CareerRadar";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, ChartNoAxesColumnIncreasing, Medal, Trophy } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarDays, ChartNoAxesColumnIncreasing, Medal, Trophy } from "lucide-react";
 import { ImpactComparison } from "@/components/ImpactComparison";
 import { HomeProgress } from "@/components/HomeProgress";
 import { Comparison } from "@/components/Comparison";
@@ -43,6 +45,15 @@ function TournamentIndex() {
 }
 
 export default function Home() {
+  const careers = { Sachin: summary("Sachin", "International"), Virat: summary("Virat", "International") };
+  const rateAxis = careers.Sachin.strike === null || careers.Virat.strike === null
+    ? ["Innings", "innings"] as const : ["Strike rate", "strike"] as const;
+  const axes = ([["Runs", "runs"], ["Centuries", "hundreds"], ["Average", "average"],
+    rateAxis, ["Fifties", "fifties"]] as const).flatMap(([label, key]) => {
+    const sachin = careers.Sachin[key];
+    const virat = careers.Virat[key];
+    return sachin === null || virat === null ? [] : [{ label, sachin, virat }];
+  });
   const choices = (["International", ...formats] as const).map((format) => {
     const sachin = summary("Sachin", format);
     const virat = summary("Virat", format);
@@ -62,19 +73,33 @@ export default function Home() {
       <div className="wrap cover-tools">
         <section className="cover" aria-labelledby="home-title">
           <h1 id="home-title" className="sr-only">Sachin vs Virat</h1>
-          {players.map((player, i) => (
-            <Link href={"/explorer?player=" + player} aria-label={"Explore " + full[player] + " innings"}
-              key={player} className={"cover-side cover-" + i}>
-              <div className="cover-caption">
-                <small>{i ? "2008–present" : "1989–2013"}</small>
-                <span className="cover-name">{player}<em>{i ? "Kohli" : "Tendulkar"}</em></span>
-                <span className="cover-action">Explore innings <ArrowUpRight size={15} aria-hidden="true" /></span>
-              </div>
-            </Link>
-          ))}
-          <a className="cover-vs" href="#head-to-head" aria-label="Jump to head-to-head stats">
-            <span aria-hidden="true">vs</span><ArrowDown size={14} aria-hidden="true" />
-          </a>
+          {players.map((player, i) => {
+            const career = careers[player];
+            return (
+              <article key={player} className={"career-card career-" + i}>
+                <Link href={"/explorer?player=" + player} aria-label={"Explore " + full[player] + " innings"}
+                  className={"cover-side cover-" + i}>
+                  <div className="cover-caption">
+                    <small><span className="career-status">{i ? "Active" : "Retired"}</span> · {i ? "2008–present" : "1989–2013"}</small>
+                    <h2 className="cover-name">{player} <em>{i ? "Kohli" : "Tendulkar"}</em></h2>
+                  </div>
+                  <div className="portrait-frame">
+                    <Image src={"/players/" + player.toLowerCase() + "-portrait.png"} alt=""
+                      width={i ? 922 : 810} height={i ? 802 : 1188} unoptimized loading="eager" className="hero-portrait" />
+                  </div>
+                </Link>
+                <div className="career-line">
+                  <p>International career</p>
+                  <dl>
+                    <div><dt>Runs</dt><dd>{career.runs.toLocaleString("en-US")}</dd></div>
+                    <div><dt>Centuries</dt><dd>{career.hundreds}</dd></div>
+                    <div><dt>Batting avg</dt><dd>{career.average?.toFixed(2) ?? "—"}</dd></div>
+                  </dl>
+                </div>
+              </article>
+            );
+          })}
+          <CareerRadar axes={axes} />
         </section>
         <MetricDuel choices={choices} />
         <div className="cover-links">

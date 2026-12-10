@@ -53,6 +53,23 @@ try {
     assert.equal(await page.locator('a[href$=".zip"]').count(), 0);
     await page.goto(origin);
     await page.getByRole("heading", { name: "Sachin vs Virat" }).waitFor();
+    const captions = await page.locator(".cover-caption").evaluateAll(nodes => nodes.map(node => {
+      const name = node.querySelector("h2");
+      return {
+        dateTop: node.querySelector("small").getBoundingClientRect().top,
+        nameHeight: name.getBoundingClientRect().height,
+        fits: name.getBoundingClientRect().right <= node.closest("article").getBoundingClientRect().right,
+      };
+    }));
+    assert.equal(captions.length, 2);
+    assert.equal(captions[0].dateTop, captions[1].dateTop);
+    assert.equal(captions[0].nameHeight, captions[1].nameHeight);
+    assert(captions.every(caption => caption.fits));
+    const radar = page.locator(".career-radar");
+    await radar.getByRole("button", { name: "Centuries", exact: true }).click();
+    assert.equal(await radar.locator(".radar-reading b").first().innerText(), "100");
+    await radar.getByRole("button", { name: "Average", exact: true }).focus();
+    assert.equal(await radar.locator(".radar-reading b").first().innerText(), "48.53");
     await page.getByRole("heading", { name: "By competition" }).waitFor();
     assert.equal(await page.locator(".event-index a").count(), 5);
     if (process.env.CAPTURE_PREVIEWS === "1") {
