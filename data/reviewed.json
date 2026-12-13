@@ -556,5 +556,30 @@
     "competition": "ICC Men's T20 World Cup",
     "stage": "Super Eight",
     "source": "https://www.icc-cricket.com/matches/239645/afghanistan-vs-india"
+  },
+  {
+    "id": "reviewed-odi-virat-2026-12-13",
+    "player": "Virat",
+    "format": "ODI",
+    "date": "2026-12-13",
+    "opposition": "Sri Lanka",
+    "venue": "ACA-VDCA Cricket Stadium, Visakhapatnam",
+    "location": "Home",
+    "innings": 1,
+    "position": 3,
+    "runs": 136,
+    "balls": 96,
+    "out": true,
+    "dismissal": "caught",
+    "fours": 14,
+    "sixes": 6,
+    "teamRuns": 340,
+    "target": null,
+    "award": null,
+    "result": "Won",
+    "competition": "Sri Lanka tour of India, 2026",
+    "stage": null,
+    "source": "https://www.cricbuzz.com/live-cricket-scorecard/151613/ind-vs-sl-1st-odi-sri-lanka-tour-of-india-2026",
+    "resultSource": "https://m.dongqiudi.com/en/news/415417"
   }
 ]
