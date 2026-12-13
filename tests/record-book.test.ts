@@ -9,4 +9,8 @@ describe("record book",()=>{
       if(r.status==="Surpassed Sachin") expect(r.previous).toBeTruthy();
     }
   });
+  it("distinguishes Test record breaks from personal comparisons",()=>{
+    expect(records.filter(r=>r.format==="Test" && r.status==="Surpassed Sachin").length).toBeGreaterThanOrEqual(4);
+    expect(records.find(r=>r.id==="virat-test-6000")?.status).toBe("Ahead of Sachin");
+  });
 });

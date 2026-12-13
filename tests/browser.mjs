@@ -84,6 +84,11 @@ try {
     assert.equal(await page.locator(".record-card").count(), 1);
     await page.getByRole("button", { name: "Reset filters" }).click();
     assert(await page.locator(".record-card").count() > 1);
+    await page.getByRole("button", { name: "Test records Kohli broke", exact: true }).click();
+    await page.locator(".record-card").filter({ hasText: "Most Test hundreds in Australia by an Indian" }).waitFor();
+    assert.equal(await page.getByLabel("Format", { exact: true }).inputValue(), "Test");
+    assert(await page.locator(".record-card").count() >= 4);
+    await page.getByRole("button", { name: "Reset filters" }).click();
     await page.getByRole("heading", { name: "ODI chase runs by opponent" }).waitFor();
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.goto(origin);
