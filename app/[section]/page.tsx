@@ -1,3 +1,5 @@
+import { RecordArchive } from "@/components/RecordArchive";
+import { ChaseOpponentRecords } from "@/components/ChaseOpponentRecords";
 import { ImpactComparison } from "@/components/ImpactComparison";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -88,6 +90,8 @@ export default async function Page({ params, searchParams }: Props) {
           )}
           <FormatArchive format={formats[key as keyof typeof formats]} />
         </>
+      ) : key === "record-book" ? (
+        <><RecordArchive /><ChaseOpponentRecords /></>
       ) : key === "methodology" ? (
         <Methodology />
       ) : ["age", "yearly", "opposition", "venues"].includes(key) ? (

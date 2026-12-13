@@ -24,6 +24,7 @@ export const sections = {
   knockouts: "Knockout matches",
   tournaments: "ICC tournaments",
   achievements: "Records and achievements",
+  "record-book": "The record book",
   captaincy: "Captaincy",
   domestic: "Domestic cricket",
   coverage: "Data coverage",

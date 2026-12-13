@@ -9,7 +9,7 @@ import type { Section } from "@/lib/site";
 
 const groups: [string, Section[]][] = [
   ["Formats", ["international", "test", "odi", "t20i", "ipl", "domestic"]],
-  ["Matches & records", ["explorer", "centuries", "achievements", "tournaments", "knockouts", "captaincy"]],
+  ["Matches & records", ["explorer", "centuries", "achievements", "record-book", "tournaments", "knockouts", "captaincy"]],
   ["Compare the players", ["builder", "chases", "progression", "advanced", "era", "yearly", "age", "opposition", "venues"]],
   ["About the data", ["coverage", "methodology"]],
 ];

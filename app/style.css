@@ -846,3 +846,28 @@ html[data-theme="dark"] .controls .theme-sun { display:block; }
 .event-grid a:is(:hover,:focus-visible) { transform:none; }
 .event-grid a:focus-visible { outline-offset:-3px; }
 .event-icons { color:var(--muted); margin-bottom:12px; }
+
+/* Record book: responsive archive, same surface and typography as existing pages. */
+.record-heading,.record-filter-footer,.record-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.record-heading{margin-bottom:16px}.record-heading h2{margin:0}
+.record-summary,.record-grid,.record-preview-grid,.record-filter-grid{display:grid;gap:14px}
+.record-summary{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:20px 0}
+.record-summary>div{padding:16px;display:grid;gap:4px}
+.record-summary strong,.record-value{font-size:clamp(1.45rem,3vw,2rem);font-weight:700;font-variant-numeric:tabular-nums}
+.record-summary span,.record-meta,.record-preview-row small{font-size:.8rem;opacity:.76}
+.record-grid,.record-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}
+.record-card,.record-preview,.record-filters,.record-chase{padding:18px;min-width:0}
+.record-card{display:grid;gap:8px;align-content:start;border-inline-start:3px solid #5289ce}
+.record-card.record-virat{border-inline-start-color:#d65e62}
+.record-card h3,.record-card p{margin:0}
+.record-card a,.record-preview-row{display:flex;align-items:center;gap:6px}
+.record-previous{font-size:.9rem;opacity:.8}
+.record-filters label{display:grid;gap:6px;font-size:.85rem}
+.record-filters input,.record-filters select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:7px;padding:9px;min-width:0;width:100%;color-scheme:inherit}
+.record-filters option{background:Canvas;color:CanvasText}
+.record-filter-grid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));margin:12px 0}
+.record-filter-footer button{font:inherit;color:inherit;background:none;border:1px solid currentColor;padding:5px 10px;border-radius:6px;cursor:pointer}
+.record-preview-row{padding:12px 0;justify-content:space-between;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+.record-preview-row:last-child{border:0}.record-preview-row strong{min-width:84px;font-variant-numeric:tabular-nums}.record-preview-row span{flex:1}.record-preview-row small{display:block}
+.record-chase{margin:24px 0}.record-opponents>div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+@media(max-width:650px){.record-grid,.record-preview-grid{grid-template-columns:1fr}.record-card,.record-preview,.record-filters,.record-chase{padding:14px}}
