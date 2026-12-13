@@ -1,3 +1,4 @@
+import { summary, careerCutoff } from "@/lib/data";
 import { RecordArchive } from "@/components/RecordArchive";
 import { ChaseOpponentRecords } from "@/components/ChaseOpponentRecords";
 import { ImpactComparison } from "@/components/ImpactComparison";
@@ -91,7 +92,7 @@ export default async function Page({ params, searchParams }: Props) {
           <FormatArchive format={formats[key as keyof typeof formats]} />
         </>
       ) : key === "record-book" ? (
-        <><RecordArchive /><ChaseOpponentRecords /></>
+        <><RecordArchive progress={recordProgress()} /><ChaseOpponentRecords /></>
       ) : key === "methodology" ? (
         <Methodology />
       ) : ["age", "yearly", "opposition", "venues"].includes(key) ? (
@@ -103,4 +104,16 @@ export default async function Page({ params, searchParams }: Props) {
       )}
     </div>
   );
+}
+
+function recordProgress() {
+  const specs = [
+    ["sachin-01","International","hundreds"],["sachin-02","International","matches"],["sachin-03","International","runs"],
+    ["sachin-04","ODI","runs"],["sachin-05","ODI","matches"],["sachin-06","Test","matches"],["sachin-07","Test","runs"],
+    ["sachin-08","Test","hundreds"],["sachin-odi-fifties","ODI","fifties"],
+  ] as const;
+  return Object.fromEntries(specs.flatMap(([id,format,metric])=>{
+    const sachin=summary("Sachin",format)[metric],virat=summary("Virat",format)[metric];
+    return sachin===null||virat===null?[]:[[id,{sachin,virat,through:careerCutoff(format)}]];
+  }));
 }
