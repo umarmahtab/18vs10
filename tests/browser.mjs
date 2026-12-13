@@ -75,7 +75,9 @@ try {
     assert.equal(await competitions.getByRole("link").count(), 5);
     const recordPreview = page.locator("#record-book");
     await recordPreview.getByRole("link", { name: /Browse \d+ records/ }).click();
+    await page.waitForURL("**/record-book");
     await page.getByRole("heading", { name: "The record book", exact: true }).waitFor();
+    await page.locator(".record-card").first().waitFor();
     assert(await page.locator(".record-card").count() > 0);
     await page.getByLabel("Player", { exact: true }).selectOption("Virat");
     await page.getByLabel("Record type", { exact: true }).selectOption("Surpassed Sachin");
