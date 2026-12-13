@@ -71,7 +71,22 @@ try {
     await radar.getByRole("button", { name: "Average", exact: true }).focus();
     assert.equal(await radar.locator(".radar-reading b").first().innerText(), "48.53");
     await page.getByRole("heading", { name: "By competition" }).waitFor();
-    assert.equal(await page.locator(".event-index a").count(), 5);
+    const competitions = page.locator("section.event-index").filter({ has: page.getByRole("heading", { name: "By competition", exact: true }) });
+    assert.equal(await competitions.getByRole("link").count(), 5);
+    const recordPreview = page.locator("#record-book");
+    await recordPreview.getByRole("link", { name: /Browse \d+ records/ }).click();
+    await page.getByRole("heading", { name: "The record book", exact: true }).waitFor();
+    assert(await page.locator(".record-card").count() > 0);
+    await page.getByLabel("Player", { exact: true }).selectOption("Virat");
+    await page.getByLabel("Record type", { exact: true }).selectOption("Surpassed Sachin");
+    await page.getByRole("searchbox").fill("10,000");
+    await page.locator(".record-card").filter({ hasText: "Fastest to 10,000 ODI runs" }).waitFor();
+    assert.equal(await page.locator(".record-card").count(), 1);
+    await page.getByRole("button", { name: "Reset filters" }).click();
+    assert(await page.locator(".record-card").count() > 1);
+    await page.getByRole("heading", { name: "ODI chase runs by opponent" }).waitFor();
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.goto(origin);
     if (process.env.CAPTURE_PREVIEWS === "1") {
       await page.locator(".cover-side").last().evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)));
       const name = width === 390 ? "home-mobile" : "home-desktop";
