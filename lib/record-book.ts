@@ -1234,6 +1234,71 @@ export const records = [
     "detail": "Career fifties excluding centuries.",
     "source": "https://www.sportsadda.asia/cricket/features/odi-cricket-records-the-biggest-numbers-in-the-50-over-game/",
     "previous": null
+  },
+  {
+    "id": "virat-odi-sl-tons-2026",
+    "player": "Virat",
+    "format": "ODI",
+    "category": "Opponents",
+    "status": "World record extended",
+    "value": "12",
+    "title": "Most ODI centuries against one opponent (Sri Lanka)",
+    "date": "2026-12-19",
+    "detail": "Extended his own record for ODI hundreds against a single opponent.",
+    "source": "https://timesofindia.indiatimes.com/sports/cricket/india-vs-sri-lanka/12th-odi-ton-vs-sri-lanka-virat-kohli-sets-unique-world-record/articleshow/136889052.cms",
+    "previous": "11 (Kohli)"
+  },
+  {
+    "id": "virat-lista-17000-2026",
+    "player": "Virat",
+    "format": "List A",
+    "category": "Career",
+    "status": "Milestone",
+    "value": "17,000",
+    "title": "Reached 17,000 List A runs",
+    "date": "2026-12-19",
+    "detail": "Became the fifth batter to reach 17,000 List A runs.",
+    "source": "https://www.tribuneindia.com/news/ind-vs-sl-3rd-odi-virat-kohli-brings-up-88-international-ton-completes-17000-list-a-runs/",
+    "previous": null
+  },
+  {
+    "id": "virat-odi-chase-50plus-2026",
+    "player": "Virat",
+    "format": "ODI",
+    "category": "Chases",
+    "status": "Surpassed record",
+    "value": "95",
+    "title": "50-plus scores in successful ODI chases",
+    "date": "2026-12-19",
+    "detail": "Moved past Ricky Ponting's 94 such scores.",
+    "source": "https://www.tribuneindia.com/news/ind-vs-sl-3rd-odi-virat-kohli-brings-up-88-international-ton-completes-17000-list-a-runs/",
+    "previous": "94 (Ricky Ponting)"
+  },
+  {
+    "id": "virat-odi-win-runs-11000",
+    "player": "Virat",
+    "format": "ODI",
+    "category": "Winning causes",
+    "status": "Milestone",
+    "value": "11,068",
+    "title": "ODI runs in victories",
+    "date": "2026-12-19",
+    "detail": "Second batter after Sachin Tendulkar to pass 11,000 ODI runs in wins.",
+    "source": "https://www.tribuneindia.com/news/ind-vs-sl-3rd-odi-virat-kohli-brings-up-88-international-ton-completes-17000-list-a-runs/",
+    "previous": "Sachin Tendulkar was first"
+  },
+  {
+    "id": "virat-int-sl-winning-hundreds-2026",
+    "player": "Virat",
+    "format": "International",
+    "category": "Opponents",
+    "status": "Milestone",
+    "value": "13",
+    "title": "International centuries against Sri Lanka in wins",
+    "date": "2026-12-19",
+    "detail": "Levelled Don Bradman's mark of 13 international centuries against one opponent in victories.",
+    "source": "https://www.tribuneindia.com/news/ind-vs-sl-3rd-odi-virat-kohli-brings-up-88-international-ton-completes-17000-list-a-runs/",
+    "previous": "13 (Don Bradman vs England)"
   }
 ];
 export type CricketRecord = (typeof records)[number];
