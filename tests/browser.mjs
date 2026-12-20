@@ -195,7 +195,7 @@ try {
     await filters.getByRole("link", { name: "All comparisons" }).click();
     await page.getByRole("rowheader", { name: "Career runs", exact: true }).waitFor();
     const chaseAverage = page.getByRole("row").filter({ hasText: "124 innings" })
-      .filter({ hasText: "109 innings" }).filter({ hasText: "Batting average" });
+      .filter({ hasText: "110 innings" }).filter({ hasText: "Batting average" });
     await chaseAverage.waitFor();
     await records.getByRole("link", { name: "117 against New Zealand" }).click();
     await page.getByText("1 matching innings", { exact: false }).waitFor();

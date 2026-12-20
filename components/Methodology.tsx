@@ -29,7 +29,13 @@ export function Methodology() {
         The career baseline covers matches through {cutoff}. Verified later
         scorecards extend it. Complete batting records supply the career batting
         totals directly. The reference totals still provide validation and cover
-        formats with missing innings. Kohli’s ODI match appearances await reconciliation.
+        formats with missing innings. Kohli’s ODI match count includes the
+        November 2026 match against New Zealand that was abandoned after the toss.
+        It counts as a match appearance and adds no batting innings.{" "}
+        <a href="https://www.icc-cricket.com/news/statistics-coin-toss-signifies-start-of-a-match">
+          ICC match-counting rule
+        </a>{" · "}
+        <a href="https://www.bcci.tv/matches/242115/More/match-details">BCCI match details</a>
       </p>
       <h3>India wins and ODI chases</h3>
       <p>
