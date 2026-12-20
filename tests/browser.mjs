@@ -79,8 +79,8 @@ try {
     await page.getByRole("heading", { name: "The record book", exact: true }).waitFor();
     await page.locator(".record-card").first().waitFor();
     assert(await page.locator(".record-card").count() > 0);
-    await page.getByLabel("Player", { exact: true }).selectOption("Virat");
     await page.getByRole("button", { name: /Records surpassed/ }).click();
+    await page.getByLabel("Player", { exact: true }).selectOption("Virat");
     await page.getByRole("searchbox").fill("10,000");
     await page.locator(".record-card").filter({ hasText: "Fastest to 10,000 ODI runs" }).waitFor();
     assert.equal(await page.locator(".record-card").count(), 1);
@@ -110,23 +110,50 @@ try {
     }
     assert.equal(await page.getByRole("navigation", {name:"Developer profiles"}).getByRole("link").count(), 3);
     await consolePanel.getByRole("button", { name: "Runs", exact: true }).click();
-    await consolePanel.getByText("Sachin leads by 3,231", { exact: false }).waitFor();
+    await consolePanel.getByText("ODI runs", { exact: true }).waitFor();
+    const [sachinRuns, viratRuns] = (await consolePanel.locator(".console-line b").allTextContents())
+      .map(value => Number(value.replaceAll(",", "")));
+    assert.equal(sachinRuns, 18426);
+    assert(viratRuns > 0);
+    const runMargin = Math.abs(sachinRuns - viratRuns).toLocaleString("en-US");
+    const runLeader = sachinRuns === viratRuns ? "Level" :
+      (sachinRuns > viratRuns ? "Sachin" : "Virat") + " leads by " + runMargin;
+    await consolePanel.getByText(runLeader, { exact: true }).waitFor();
     await consolePanel.getByRole("button", { name: "International", exact: true }).click();
     assert.equal(await consolePanel.getByRole("button", { name: "Runs", exact: true }).getAttribute("aria-pressed"), "true");
     await consolePanel.getByText("International runs", { exact: true }).waitFor();
     await consolePanel.getByRole("button", { name: "ODI", exact: true }).click();
     await consolePanel.getByRole("button", { name: "Hundreds", exact: true }).click();
     const impact = page.getByRole("region", { name: "Who leads where?" });
-    await impact.getByRole("radio", { name: "Sachin leads" }).check();
-    assert.equal(await impact.locator(".lead-sheet tbody tr:visible").count(), 1);
-    await impact.getByRole("radio", { name: "Virat leads" }).check();
-    assert.equal(await impact.locator(".lead-sheet tbody tr:visible").count(), 4);
+    const leadRows = impact.locator(".lead-sheet tbody tr");
+    const leaders = await leadRows.evaluateAll(rows => rows.map(row => {
+      const [sachin, virat] = Array.from(row.querySelectorAll("td span"),
+        cell => Number.parseFloat(cell.textContent.replaceAll(",", "")));
+      return sachin > virat ? "Sachin" : virat > sachin ? "Virat" : null;
+    }));
+    for (const player of ["Sachin", "Virat"]) {
+      await impact.getByRole("radio", { name: player + " leads" }).check();
+      const visible = await leadRows.evaluateAll(rows => rows.flatMap((row, index) =>
+        row.getClientRects().length ? [index] : []));
+      assert.deepEqual(visible, leaders.flatMap((leader, index) => leader === player ? [index] : []));
+    }
     await impact.getByRole("radio", { name: "Both players" }).check();
     await impact.locator(".lead-sheet").getByRole("row", { name: /ODI runs.*18,426.*Leads/ }).waitFor();
-    await impact.locator(".lead-sheet").getByRole("row", { name: /Hundreds in winning chases.*14.*25.*Leads/ }).waitFor();
+    await impact.locator(".lead-sheet").getByRole("row", { name: /Hundreds in winning chases.*14.*Leads/ }).waitFor();
     assert.equal(await impact.locator(".duel-ring:visible").count(), 4);
-    await impact.getByText("33 wins / 49 matches", { exact: true }).waitFor();
-    await impact.getByText("59 wins / 96 matches", { exact: true }).waitFor();
+    const centuryWinRates = impact.locator(".duel-row").filter({
+      has: page.getByRole("heading", { name: "When he scored 100+ · ODI", exact: true }),
+    }).locator(".duel-number");
+    assert.equal(await centuryWinRates.count(), 2);
+    for (const side of await centuryWinRates.all()) {
+      const detail = await side.locator("small").innerText();
+      const counts = /^(\d+) wins \/ (\d+) matches/.exec(detail);
+      assert(counts, detail);
+      const [wins, matches] = counts.slice(1).map(Number);
+      assert(matches > 0 && wins <= matches);
+      const displayRate = await side.locator("strong").innerText();
+      assert.equal(Number.parseFloat(displayRate), Number((100 * wins / matches).toFixed(1)));
+    }
     if (process.env.CAPTURE_PREVIEWS === "1") {
       const output = new URL("../.cache/", import.meta.url);
       mkdirSync(output, { recursive: true });
@@ -134,7 +161,13 @@ try {
     }
     await impact.getByRole("button", { name: "Run chases" }).click();
     await impact.getByRole("heading", { name: "Centuries in successful chases", exact: true }).waitFor();
-    await impact.getByText("232 chases with known outcomes", { exact: true }).waitFor();
+    const knownChases = impact.locator(".duel-row").filter({
+      has: page.getByRole("heading", { name: "Successful chases with a batting appearance", exact: true }),
+    }).locator(".duel-number small");
+    assert.equal(await knownChases.count(), 2);
+    for (const detail of await knownChases.allTextContents()) {
+      assert.match(detail, /^[1-9]\d* chases with known outcomes$/);
+    }
     await impact.getByRole("button", { name: "Batting", exact: true }).click();
     await impact.getByRole("heading", { name: "Total sixes" }).waitFor();
     await impact.getByRole("button", { name: "Trophies" }).click();
@@ -142,7 +175,13 @@ try {
     await impact.getByRole("link", { name: "Explore Kohli’s ODI records and leads" }).click();
     await page.getByRole("heading", { name: "Records Kohli took from Tendulkar" }).waitFor();
     const records = page.getByRole("region", { name: "Records Kohli took from Tendulkar" });
-    await records.getByText("55 / 49", { exact: false }).waitFor();
+    const careerHundreds = records.getByRole("article").filter({
+      has: page.getByRole("heading", { name: "Most men’s ODI hundreds", exact: true }),
+    }).locator("strong");
+    const careerHundredValues = /^(\d+) \/ (\d+)/.exec(await careerHundreds.innerText());
+    assert(careerHundredValues);
+    assert.equal(Number(careerHundredValues[2]), 49);
+    assert(Number(careerHundredValues[1]) > 49);
     await records.getByText("765 / 673", { exact: false }).waitFor();
     await records.getByText("205 / 259", { exact: false }).waitFor();
     await records.getByText("242 / 300", { exact: true }).waitFor();

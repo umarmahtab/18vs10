@@ -7,6 +7,7 @@ it("projects a new hundred, DNB and corrected innings through the site exactly o
   const python = process.env.INGESTION_PYTHON ?? "python";
   const fixture = JSON.parse(execFileSync(python, ["-m", "tests.update_fixture"], { encoding: "utf8" }));
   const date = "2026-11-20";
+  const dnbDate = "2026-11-22";
   async function site(state?: typeof fixture.first) {
     vi.resetModules();
     if (state) {
@@ -26,7 +27,14 @@ it("projects a new hundred, DNB and corrected innings through the site exactly o
   }
 
   // The baseline uses the real archive and reviewed records.
-  const baseline = (await site()).data.summary("Virat", "ODI");
+  const baselineData = (await site()).data;
+  const baseline = baselineData.summary("Virat", "ODI");
+  const expectedLatestMatch = [baselineData.latestMatch, dnbDate].sort().at(-1);
+  const coverageDates = baselineData.recordedRows
+    .filter((row) => row.player === "Virat" && row.format === "ODI")
+    .map((row) => row.date);
+  coverageDates.push(date);
+  coverageDates.sort();
   vi.doMock("@/data/reviewed.json", async (original) => {
     const { default: reviewed } = await original<{ default: unknown[] }>();
     // Editorial score from before the official correction.
@@ -38,9 +46,10 @@ it("projects a new hundred, DNB and corrected innings through the site exactly o
     const { data, Home, Page } = await site(fixture[key]);
     const row = data.entries.filter((r) => r.player === "Virat" && r.date === date);
     expect(row.map((r) => r.runs)).toEqual([runs]);
-    expect(data.entries.filter((r) => r.date === "2026-11-22")).toHaveLength(0);
-    expect(data.latestMatch).toBe("2026-11-22");
+    expect(data.entries.filter((r) => r.date === dnbDate)).toHaveLength(0);
+    expect(data.latestMatch).toBe(expectedLatestMatch);
     expect(data.summary("Virat", "ODI")).toMatchObject({
+      matches: baseline.matches! + 2,
       runs: baseline.runs + runs,
       innings: baseline.innings + 1,
       hundreds: baseline.hundreds + Number(isHundred),
@@ -72,11 +81,13 @@ it("projects a new hundred, DNB and corrected innings through the site exactly o
     for (const page of [markup[4], markup[8], markup[9], markup[10]])
       expect(page).toContain(`<td>${runs}</td>`);
     expect(markup[6]).toContain(careerRuns);
-    expect(markup[7]).toContain(date);
+    expect(markup[7]).toContain(
+      `<tr><td>ODI</td><th scope="row">Virat</th><td>${coverageDates.length} / ${baseline.innings + 1}</td><td>${coverageDates[0]}</td><td>${coverageDates.at(-1)}</td></tr>`,
+    );
     for (const page of [markup[9], markup[10]]) {
       expect(page).toContain("ODI World Cup · 2026 · 1 innings");
       expect(page).toContain("1 matching innings");
     }
-    expect(renderToStaticMarkup(<Home />)).toContain("2026-11-22");
+    expect(renderToStaticMarkup(<Home />)).toContain(`<time dateTime="${expectedLatestMatch}">${expectedLatestMatch}</time>`);
   }
 }, 30_000);
