@@ -28,7 +28,7 @@ export function RecordArchive({progress={}}:{progress?:Progress}) {
       <div className="record-tab-label">Browse by achievement</div>
       <div className="record-tabs view-tabs" role="group" aria-label="Record view">{views.map(v=><button key={v} type="button" aria-pressed={view===v} onClick={()=>{setView(v);setPlayer("All");setCategory("All")}}>{v}<small>{scoped.filter(r=>forView(r,v)).length}</small></button>)}</div>
     </div>
-    {view==="Sachin benchmarks"&&<p className="note record-context">Sachin's selected benchmarks that Kohli has not surpassed. Test and T20I careers are complete, so those comparisons are final, not future targets. ODI and international totals may change.</p>}
+    {view==="Sachin benchmarks"&&<p className="note record-context">Sachin&apos;s selected benchmarks that Kohli has not surpassed. Test and T20I careers are complete, so those comparisons are final, not future targets. ODI and international totals may change.</p>}
     {(format==="T20I"||format==="IPL")&&<p className="note record-context">{format==="T20I"?"Sachin played only one T20I; the players had very different opportunities.":"IPL achievements are separate from international records."}</p>}
     <div className="surface record-filters">
       <label className="record-search">Search records<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search chases, centuries, venues…"/></label>
