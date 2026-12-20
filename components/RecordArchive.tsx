@@ -33,9 +33,9 @@ export function RecordArchive({progress={}}:{progress?:Progress}) {
     <div className="surface record-filters">
       <label className="record-search">Search records<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search chases, centuries, venues…"/></label>
       <div className="record-filter-grid">
-        <label>Player<select value={player} onChange={e=>setPlayer(e.target.value)}>{["All","Sachin","Virat"].map(p=><option key={p}>{p}</option>)}</select></label>
-        <label>Category<select value={category} onChange={e=>setCategory(e.target.value)}>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
-        <label>Order<select value={order} onChange={e=>setOrder(e.target.value)}>{["Newest","Oldest"].map(o=><option key={o}>{o}</option>)}</select></label>
+        <label>Player<select aria-label="Player" value={player} onChange={e=>setPlayer(e.target.value)}>{["All","Sachin","Virat"].map(p=><option key={p}>{p}</option>)}</select></label>
+        <label>Category<select aria-label="Category" value={category} onChange={e=>setCategory(e.target.value)}>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
+        <label>Order<select aria-label="Order" value={order} onChange={e=>setOrder(e.target.value)}>{["Newest","Oldest"].map(o=><option key={o}>{o}</option>)}</select></label>
       </div>
       <div className="record-filter-footer"><span role="status">{found.length} matching entries</span><button type="button" onClick={reset}>Reset filters</button></div>
     </div>
