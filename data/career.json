@@ -77,7 +77,7 @@
   {
     "player": "Virat",
     "format": "ODI",
-    "matches": null,
+    "matches": 322,
     "innings": 309,
     "runs": 15195,
     "balls": 16080,
@@ -86,7 +86,7 @@
     "fifties": 80,
     "highest": 183,
     "fours": 1416,
-    "sixes": 182,
+    "sixes": 183,
     "source": "https://www.cricbuzz.com/profiles/1413/virat-kohli"
   },
   {
