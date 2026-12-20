@@ -30,6 +30,11 @@ it("projects a new hundred, DNB and corrected innings through the site exactly o
   const baselineData = (await site()).data;
   const baseline = baselineData.summary("Virat", "ODI");
   const expectedLatestMatch = [baselineData.latestMatch, dnbDate].sort().at(-1);
+  const coverageDates = baselineData.recordedRows
+    .filter((row) => row.player === "Virat" && row.format === "ODI")
+    .map((row) => row.date);
+  coverageDates.push(date);
+  coverageDates.sort();
   vi.doMock("@/data/reviewed.json", async (original) => {
     const { default: reviewed } = await original<{ default: unknown[] }>();
     // Editorial score from before the official correction.
@@ -76,7 +81,9 @@ it("projects a new hundred, DNB and corrected innings through the site exactly o
     for (const page of [markup[4], markup[8], markup[9], markup[10]])
       expect(page).toContain(`<td>${runs}</td>`);
     expect(markup[6]).toContain(careerRuns);
-    expect(markup[7]).toContain(date);
+    expect(markup[7]).toContain(
+      `<tr><td>ODI</td><th scope="row">Virat</th><td>${coverageDates.length} / ${baseline.innings + 1}</td><td>${coverageDates[0]}</td><td>${coverageDates.at(-1)}</td></tr>`,
+    );
     for (const page of [markup[9], markup[10]]) {
       expect(page).toContain("ODI World Cup · 2026 · 1 innings");
       expect(page).toContain("1 matching innings");
